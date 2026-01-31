@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.0.0  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CashUpReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d48670b9-e50a-4c6e-a8ce-076369e29634">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["/home/openbravo/workspaces/openbravo/erp/devel/pi/openbravo-webpos/WebContent/src-loc/design/org/openbravo/retail/posterminal/ad_reports/"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREP_CashUpSubreport" class="net.sf.jasperreports.engine.JasperReport"/>
+	<parameter name="SALES_TAXES" class="net.sf.jasperreports.engine.JRDataSource"/>
+	<parameter name="RETURNS_TAXES" class="net.sf.jasperreports.engine.JRDataSource"/>
+	<parameter name="PREPAYMENTS_TAXES" class="net.sf.jasperreports.engine.JRDataSource"/>
+	<parameter name="CREDIT_PREPAYMENTS_TAXES" class="net.sf.jasperreports.engine.JRDataSource"/>
+	<parameter name="NET_SALES_VALUE" class="java.lang.String"/>
+	<parameter name="NET_RETURNS_VALUE" class="java.lang.String"/>
+	<parameter name="NET_RETURNS_LABEL" class="java.lang.String"/>
+	<parameter name="NET_SALES_LABEL" class="java.lang.String"/>
+	<parameter name="GROSS_SALES_VALUE" class="java.lang.String"/>
+	<parameter name="GROSS_RETURNS_VALUE" class="java.lang.String"/>
+	<parameter name="GROSS_RETURNS_LABEL" class="java.lang.String"/>
+	<parameter name="GROSS_SALES_LABEL" class="java.lang.String"/>
+	<parameter name="TOTAL_RETAIL_TRANS_VALUE" class="java.lang.String"/>
+	<parameter name="TOTAL_RETAIL_TRANS_LABEL" class="java.lang.String"/>
+	<parameter name="TOTAL_PREPAYMENTS_VALUE" class="java.lang.String"/>
+	<parameter name="TOTAL_PREPAYMENTS_LABEL" class="java.lang.String"/>
+	<parameter name="TOTAL_DROPS" class="java.lang.String"/>
+	<parameter name="TOTAL_DEPOSITS" class="java.lang.String"/>
+	<parameter name="NET_PREPAYMENTS_LABEL" class="java.lang.String"/>
+	<parameter name="NET_PREPAYMENTS_VALUE" class="java.lang.String"/>
+	<parameter name="GROSS_PREPAYMENTS_LABEL" class="java.lang.String"/>
+	<parameter name="GROSS_PREPAYMENTS_VALUE" class="java.lang.String"/>
+	<parameter name="NET_CREDIT_PREPAYMENTS_LABEL" class="java.lang.String"/>
+	<parameter name="NET_CREDIT_PREPAYMENTS_VALUE" class="java.lang.String"/>
+	<parameter name="GROSS_CREDIT_PREPAYMENTS_LABEL" class="java.lang.String"/>
+	<parameter name="GROSS_CREDIT_PREPAYMENTS_VALUE" class="java.lang.String"/>
+	<parameter name="STORE" class="java.lang.String"/>
+	<parameter name="TERMINAL" class="java.lang.String"/>
+	<parameter name="USER" class="java.lang.String"/>
+	<parameter name="TERMINAL_ORGANIZATION" class="java.lang.String"/>
+	<parameter name="TIME" class="java.lang.String"/>
+	<parameter name="NUMBERFORMAT" class="java.text.DecimalFormat" isForPrompting="false">
+		<defaultValueExpression><![CDATA[new DecimalFormat("###,##0.00", new DecimalFormatSymbols())]]></defaultValueExpression>
+	</parameter>
+	<parameter name="OBQCU_IS_QUICK_CASHUP" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<field name="LABEL" class="java.lang.String"/>
+	<field name="VALUE" class="java.lang.String"/>
+	<field name="GROUPFIELD" class="java.lang.String"/>
+	<field name="HEADING_LABEL" class="java.lang.String"/>
+	<field name="TOTAL_LABEL" class="java.lang.String"/>
+	<field name="FOREIGN_VALUE" class="java.lang.String"/>
+	<field name="ISOCODE" class="java.lang.String"/>
+	<variable name="TOTAL" class="java.math.BigDecimal" resetType="Group" resetGroup="GROUPFIELD" calculation="Sum">
+		<variableExpression><![CDATA[new java.math.BigDecimal($F{VALUE})]]></variableExpression>
+		<initialValueExpression><![CDATA[]]></initialValueExpression>
+	</variable>
+	<group name="GROUPFIELD" keepTogether="true">
+		<groupExpression><![CDATA[$F{GROUPFIELD}]]></groupExpression>
+		<groupHeader>
+			<band height="21">
+				<printWhenExpression><![CDATA[$V{REPORT_COUNT}  > 0]]></printWhenExpression>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="30" y="0" width="478" height="20" isRemoveLineWhenBlank="true" printWhenGroupChanges="GROUPFIELD" uuid="ac2a9af3-b7cd-43b4-9db1-7c9561571433"/>
+					<box leftPadding="5" rightPadding="5">
+						<pen lineWidth="1.0" lineColor="#867D7D"/>
+						<topPen lineWidth="0.0" lineColor="#867D7D"/>
+						<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+						<bottomPen lineWidth="0.0" lineColor="#867D7D"/>
+						<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{HEADING_LABEL}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="34">
+				<printWhenExpression><![CDATA[$V{REPORT_COUNT}  > 0]]></printWhenExpression>
+				<textField>
+					<reportElement positionType="Float" x="397" y="0" width="111" height="20" uuid="553f4116-7a56-4538-ade5-87bf40061070"/>
+					<box leftPadding="5" rightPadding="5">
+						<pen lineWidth="1.0" lineColor="#867D7D"/>
+						<topPen lineColor="#867D7D"/>
+						<leftPen lineColor="#867D7D"/>
+						<bottomPen lineColor="#867D7D"/>
+						<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{GROUPFIELD}.equals( "SALE" ) ? $P{NUMBERFORMAT}.format(new BigDecimal($P{TOTAL_DEPOSITS})) : ($F{GROUPFIELD}.equals( "WITHDRAWAL" ) ? $P{NUMBERFORMAT}.format(new BigDecimal($P{TOTAL_DROPS})) : $P{NUMBERFORMAT}.format($V{TOTAL}).toString())]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement positionType="Float" x="30" y="0" width="367" height="20" uuid="498fedab-59c3-4858-9a89-795be095c2d7"/>
+					<box leftPadding="5" rightPadding="5">
+						<pen lineWidth="1.0" lineColor="#867D7D"/>
+						<topPen lineWidth="1.0" lineColor="#867D7D"/>
+						<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+						<bottomPen lineColor="#867D7D"/>
+						<rightPen lineColor="#867D7D"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{TOTAL_LABEL}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="580" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<image>
+				<reportElement x="210" y="14" width="100" height="50" uuid="904c52ff-6c99-493e-b9c3-cc0c5f95c751"/>
+				<imageExpression><![CDATA[org.openbravo.erpCommon.utility.Utility.showImageLogo("yourcompanydoc", $P{TERMINAL_ORGANIZATION})]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement positionType="Float" x="30" y="191" width="367" height="20" uuid="67a89959-d787-4cf0-8ceb-767e3027a966"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NET_SALES_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="191" width="111" height="20" uuid="0fa96316-07c7-4d2d-9519-78dc36d40835"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{NET_SALES_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="231" width="111" height="20" uuid="02a7507b-b2cf-4272-aff8-9f6c130b020a"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{GROSS_SALES_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="231" width="367" height="20" uuid="9caa2f75-c4d3-439f-8540-c701a3899892"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{GROSS_SALES_LABEL}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="395" width="555" height="20" isRemoveLineWhenBlank="true" uuid="7ff6a06e-0bdb-47f1-8ce1-1346e9884127"/>
+				<subreportParameter name="NUMBERFORMAT">
+					<subreportParameterExpression><![CDATA[$P{NUMBERFORMAT}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{PREPAYMENTS_TAXES}]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREP_CashUpSubreport}]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="285" width="555" height="20" isRemoveLineWhenBlank="true" uuid="47425024-9914-4b21-90f5-251dcef7f034"/>
+				<subreportParameter name="NUMBERFORMAT">
+					<subreportParameterExpression><![CDATA[$P{NUMBERFORMAT}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{RETURNS_TAXES}]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREP_CashUpSubreport}]]></subreportExpression>
+			</subreport>
+			<subreport runToBottom="false">
+				<reportElement positionType="Float" mode="Transparent" x="0" y="211" width="555" height="20" isRemoveLineWhenBlank="true" uuid="6a30967c-fb74-419d-b0d1-7d46176e6c7e"/>
+				<subreportParameter name="NUMBERFORMAT">
+					<subreportParameterExpression><![CDATA[$P{NUMBERFORMAT}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{SALES_TAXES}]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREP_CashUpSubreport}]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" x="397" y="265" width="111" height="20" uuid="e63eda87-ff45-4c29-8018-0d0b56d58641"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{NET_RETURNS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="265" width="367" height="20" uuid="d6ee0c26-8957-44f6-8b67-0ec824dae47a"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NET_RETURNS_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="305" width="367" height="20" uuid="962ee5ea-43be-4133-92de-5bcba5b01d76"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{GROSS_RETURNS_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="305" width="111" height="20" uuid="f7f95008-5a50-468a-9dea-273f1404d093"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{GROSS_RETURNS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="342" width="367" height="20" uuid="8d035685-698d-4988-8e25-5a25fcde9d6b"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{TOTAL_RETAIL_TRANS_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="342" width="111" height="20" uuid="3e60d075-10e2-4b0d-bcdf-6fdf2ebbeba4"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{TOTAL_RETAIL_TRANS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="375" width="367" height="20" uuid="5fd345ea-3b31-4ccd-b6e2-f34922318f62"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NET_PREPAYMENTS_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="375" width="111" height="20" uuid="9f3773da-eda9-45f0-aa36-6bab890bebfe"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{NET_PREPAYMENTS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="415" width="367" height="20" uuid="e1575d9e-df79-4429-bc20-43d4675a01a7"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{GROSS_PREPAYMENTS_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="415" width="111" height="20" uuid="57fc45c2-85d0-4ce8-bd2a-e046c741d3e1"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{GROSS_PREPAYMENTS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="80" width="400" height="20" uuid="925d97e2-1586-4c95-a4d0-7a4a0e9e7638"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{STORE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="100" width="400" height="20" uuid="40295ce0-8f7d-4424-bf4e-43dd0f8e5586"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{TERMINAL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="120" width="400" height="20" uuid="9e1e8b4e-3dc7-425a-9794-b38c44ba82df"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{USER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="140" width="400" height="20" uuid="afc1a198-a299-497a-9dbd-2a603c426db4"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{TIME}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="80" y="160" width="400" height="20" uuid="86b526d7-2d7b-489e-ac60-5f70cc4251f4">
+					<printWhenExpression><![CDATA[$P{OBQCU_IS_QUICK_CASHUP}.length() > 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{OBQCU_IS_QUICK_CASHUP}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="454" width="111" height="20" uuid="d55e3f6d-8923-4107-9f68-aa8c2048672f"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{NET_CREDIT_PREPAYMENTS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="474" width="555" height="20" isRemoveLineWhenBlank="true" uuid="e00031f5-1f04-4f66-ae11-aaf8e35ee6b0"/>
+				<subreportParameter name="NUMBERFORMAT">
+					<subreportParameterExpression><![CDATA[$P{NUMBERFORMAT}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{CREDIT_PREPAYMENTS_TAXES}]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREP_CashUpSubreport}]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" x="30" y="454" width="367" height="20" uuid="c557a934-88e8-4fd9-a961-565ab050206d"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NET_CREDIT_PREPAYMENTS_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="495" width="367" height="20" uuid="345bbff4-e3c7-4db1-bfd0-a1a64a716801"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{GROSS_CREDIT_PREPAYMENTS_LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="495" width="111" height="20" uuid="9434fe3b-a2c5-4975-aba2-c6405c2464dc"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{GROSS_CREDIT_PREPAYMENTS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="534" width="111" height="20" uuid="79e1a1f3-648e-47c7-8187-a5d9dd6f80e2"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($P{TOTAL_PREPAYMENTS_VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="30" y="534" width="367" height="20" uuid="45de4934-8e4c-416c-b155-b652b347c263"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TOTAL_PREPAYMENTS_LABEL}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="20">
+			<printWhenExpression><![CDATA[$V{REPORT_COUNT}  > 0]]></printWhenExpression>
+			<textField>
+				<reportElement positionType="Float" x="30" y="0" width="256" height="20" uuid="558aad53-df6c-439a-9edb-dbcc4d0720e8"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineWidth="1.0" lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{LABEL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="397" y="0" width="111" height="20" uuid="a047d462-f988-462a-8ad2-04f53d4235ef"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{NUMBERFORMAT}.format(new BigDecimal($F{VALUE}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="286" y="0" width="111" height="20" uuid="bd94f317-a147-4d41-9f37-8fbcc5ddbe8b"/>
+				<box leftPadding="5" rightPadding="5">
+					<pen lineWidth="1.0" lineColor="#867D7D"/>
+					<topPen lineColor="#867D7D"/>
+					<leftPen lineWidth="0.0" lineColor="#867D7D"/>
+					<bottomPen lineColor="#867D7D"/>
+					<rightPen lineWidth="0.0" lineColor="#867D7D"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[($F{FOREIGN_VALUE} != null) ? "("+$P{NUMBERFORMAT}.format(new BigDecimal($F{FOREIGN_VALUE}))+" "+$F{ISOCODE}+")" : new String("")]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="17">
+			<textField>
+				<reportElement x="416" y="0" width="70" height="17" uuid="f333567f-a608-4aa9-8c5f-90bb6f7d1730"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="486" y="0" width="40" height="17" uuid="91e74f25-7f52-4284-83d1-7c4a950bd3ed"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" of  " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

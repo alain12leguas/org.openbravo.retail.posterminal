@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+  <database name="MODIFIED TABLE M_OFFER">
+    <table name="M_OFFER" primaryKey="M_OFFER_KEY">
+      <column name="EM_OBPOS_STORE_SET_SELECTION" primaryKey="false" required="true" type="VARCHAR" size="60" autoIncrement="false">
+        <default><![CDATA[Y]]></default>
+        <onCreateDefault/>
+      </column>
+      <column name="EM_OBPOS_EXCL_EMPL_DISCOUNT" primaryKey="false" required="true" type="CHAR" size="1" autoIncrement="false">
+        <default><![CDATA[N]]></default>
+        <onCreateDefault/>
+      </column>
+      <index name="EM_OBPOS_M_OFFER_ACTIVE" unique="false">
+        <index-column name="ISACTIVE"/>
+      </index>
+      <index name="EM_OBPOS_M_OFFER_OFFERTYPE" unique="false">
+        <index-column name="M_OFFER_TYPE_ID"/>
+      </index>
+      <index name="EM_OBPOS_M_OFFER_ORG" unique="false">
+        <index-column name="AD_ORG_ID"/>
+      </index>
+      <index name="EM_OBPOS_M_OFFER_ORGACTIVE" unique="false">
+        <index-column name="AD_ORG_ID"/>
+        <index-column name="ISACTIVE"/>
+      </index>
+    </table>
+  </database>

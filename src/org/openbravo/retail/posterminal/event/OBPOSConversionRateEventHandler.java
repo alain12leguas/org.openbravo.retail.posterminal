@@ -1,0 +1,98 @@
+/*
+ *************************************************************************
+ * The contents of this file are subject to the Openbravo  Public  License
+ * Version  1.1  (the  "License"),  being   the  Mozilla   Public  License
+ * Version 1.1  with a permitted attribution clause; you may not  use this
+ * file except in compliance with the License. You  may  obtain  a copy of
+ * the License at http://www.openbravo.com/legal/license.html 
+ * Software distributed under the License  is  distributed  on  an "AS IS"
+ * basis, WITHOUT WARRANTY OF ANY KIND, either express or implied. See the
+ * License for the specific  language  governing  rights  and  limitations
+ * under the License. 
+ * The Original Code is Openbravo ERP. 
+ * The Initial Developer of the Original Code is Openbravo SLU 
+ * All portions are Copyright (C) 2018 Openbravo SLU 
+ * All Rights Reserved. 
+ * Contributor(s):  ______________________________________.
+ ************************************************************************
+ */
+package org.openbravo.retail.posterminal.event;
+
+import java.util.Date;
+
+import javax.enterprise.event.Observes;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.query.Query;
+import org.openbravo.base.exception.OBException;
+import org.openbravo.base.model.Entity;
+import org.openbravo.base.model.ModelProvider;
+import org.openbravo.client.kernel.event.EntityNewEvent;
+import org.openbravo.client.kernel.event.EntityPersistenceEventObserver;
+import org.openbravo.client.kernel.event.EntityUpdateEvent;
+import org.openbravo.dal.service.OBDal;
+import org.openbravo.erpCommon.utility.OBMessageUtils;
+import org.openbravo.model.ad.system.Client;
+import org.openbravo.model.common.currency.Currency;
+import org.openbravo.model.common.enterprise.Organization;
+import org.openbravo.retail.posterminal.OBPOSConversionRate;
+
+public class OBPOSConversionRateEventHandler extends EntityPersistenceEventObserver {
+  private static Entity[] entities = {
+      ModelProvider.getInstance().getEntity(OBPOSConversionRate.ENTITY_NAME) };
+
+  protected Logger logger = LogManager.getLogger();
+
+  @Override
+  protected Entity[] getObservedEntities() {
+    return entities;
+  }
+
+  public void onNew(@Observes EntityNewEvent event) {
+    if (!isValidEvent(event)) {
+      return;
+    }
+    throwIfExistsRecord((OBPOSConversionRate) event.getTargetInstance());
+  }
+
+  public void onUpdate(@Observes EntityUpdateEvent event) {
+    if (!isValidEvent(event)) {
+      return;
+    }
+    throwIfExistsRecord((OBPOSConversionRate) event.getTargetInstance());
+  }
+
+  private void throwIfExistsRecord(final OBPOSConversionRate conversionRate) {
+    // Check if exists another record using this currencyFrom - currencyTo in the same dates
+    if (existsRecord(conversionRate.getId(), conversionRate.getClient(),
+        conversionRate.getOrganization(), conversionRate.getCurrency(),
+        conversionRate.getToCurrency(), conversionRate.getValidFromDate(),
+        conversionRate.getValidToDate())) {
+      throw new OBException(OBMessageUtils.messageBD("20504"));
+    }
+  }
+
+  // Check if exists another record using this currencyFrom - currencyTo in the same dates
+  private boolean existsRecord(String id, Client client, Organization organization,
+      Currency currencyFrom, Currency currencyTo, Date validFrom, Date validTo) {
+    String hql = " SELECT t.id FROM OBPOS_Conversion_Rate as t WHERE :id != t.id "
+        + " AND :client = t.client AND :organization = t.organization AND :currencyFrom = t.currency "
+        + " AND :currencyTo = t.toCurrency AND ((:validFrom between t.validFromDate AND t.validToDate "
+        + " OR :validTo between t.validFromDate AND t.validToDate) OR (:validFrom < t.validFromDate "
+        + " AND :validTo > t.validToDate))";
+
+    final Query<Object> query = OBDal.getInstance().getSession().createQuery(hql, Object.class);
+    query.setParameter("id", id);
+    query.setParameter("client", client);
+    query.setParameter("organization", organization);
+    query.setParameter("currencyFrom", currencyFrom);
+    query.setParameter("currencyTo", currencyTo);
+    query.setParameter("validFrom", validFrom);
+    query.setParameter("validTo", validTo);
+    query.setMaxResults(1);
+
+    return (query.uniqueResult() != null);
+  }
+
+}

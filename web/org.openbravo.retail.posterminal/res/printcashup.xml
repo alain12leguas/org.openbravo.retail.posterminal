@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ************************************************************************************
+ * Copyright (C) 2013-2025 Openbravo S.L.U.
+ * Licensed under the Openbravo Commercial License version 1.0
+ * You may obtain a copy of the License at http://www.openbravo.com/legal/obcl.html
+ * or in the legal folder of this module distribution.
+ ************************************************************************************
+-->
+
+<output>
+  <ticket>
+    <line>
+        <image>ticket-image.png</image>
+    </line>
+    <line>
+      <text align="center" length="42"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_CashUpRpt_Title')) %></text>
+    </line>
+    <line>    
+    <% if (cashup.closed) { %>
+      <text align="center" length="42" bold="true"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_CashUpRpt_Closed')) %></text>
+    <% } else { %>
+      <text align="center" length="42" bold="true"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_CashUpRpt_Partial')) %></text>        
+    <% } %>    
+    </line>
+    <line></line>
+    <line>
+      <text align="center" length="42"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblStore') + ': ' + OB.POS.modelterminal.get('terminal').organization$_identifier) %></text>
+    </line>
+    <line>
+      <text align="center" length="42"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTerminal') + ': ' + OB.POS.modelterminal.get('terminal')._identifier) %></text>
+    </line>
+        <line>
+      <text align="center" length="42"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblUser') + ': ' + OB.POS.modelterminal.get('context').user._identifier) %></text>
+    </line>
+    <line>
+      <text align="center" length="42"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblOpenTime') + ': ' + OB.I18N.formatDate(new Date(cashup.report.get('creationDate'))) + ' - ' + OB.I18N.formatHour(new Date(cashup.report.get('creationDate')))) %></text>
+    </line>     
+    <line>
+      <text align="center" length="42"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblCloseTime') + ': ' + OB.I18N.formatDate(cashup.report.get('time')) + ' - ' + OB.I18N.formatHour(cashup.report.get('time'))) %></text>
+    </line>  
+    <line>
+    </line>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblNetSales')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(cashup.report.get('netSales')) %></text>
+    </line>
+    <%
+    _.each(cashup.report.get('salesTaxes'),function(tax){
+    %>
+    <line>
+      <text align ="left" length="25"><%= OB.UTIL.encodeXMLComponent(tax.get('name')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(tax.get('amount')) %></text>
+    </line>
+    <%
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblGrossSales')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('grossSales')) %></text>
+    </line>
+    <line>
+    </line>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblNetReturns')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(cashup.report.get('netReturns')) %></text>
+    </line>
+    <%
+    _.each(cashup.report.get('returnsTaxes'), function(tax){
+    %>
+    <line>
+      <text align ="left" length="25"><%= OB.UTIL.encodeXMLComponent(tax.get('name')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(tax.get('amount')) %></text>
+    </line>
+    <%
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblGrossReturns')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('grossReturns')) %></text>
+    </line>
+    <line>
+    </line>
+     <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel(OB.POS.modelterminal.get('terminal').ismaster || OB.POS.modelterminal.get('terminal').isslave ? 'OBPOS_LblTotalRetailTransLocalPrint' : 'OBPOS_LblTotalRetailTrans')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('totalRetailTransactions')) %></text>
+    </line>
+    <line>
+    </line>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblNetPrepayments')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(cashup.report.get('netPrepayments')) %></text>
+    </line>
+    <%
+    (cashup.report.get('prepaymentTaxes') || []).forEach(function(tax) {
+    %>
+    <line>
+         <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(tax.get('name')) %></text>
+         <text align ="right" length="14"><%= OB.I18N.formatCurrency(tax.get('amount')) %></text>
+    </line>
+    <% }); %>
+    <line>
+         <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_GeneralInfoGrossPrepayments')) %></text>
+         <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('grossPrepayments')) %></text>
+    </line>
+    <line></line>
+    <%
+      if(cashup.report.get('netCreditPrepayments') !== 0 && cashup.report.get('grossCreditPrepayments') !== 0) {
+    %>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_GeneralInfoNetCreditPrepayments')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(cashup.report.get('netCreditPrepayments')) %></text>
+    </line>
+    <%
+    (cashup.report.get('creditPrepaymentTaxes') || []).forEach(function(tax) {
+    %>
+    <line>
+         <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(tax.get('name')) %></text>
+         <text align ="right" length="14"><%= OB.I18N.formatCurrency(tax.get('amount')) %></text>
+    </line>
+    <% }); %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_GeneralInfoGrossCreditPrepayments')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('grossCreditPrepayments')) %></text>
+    </line>
+    <line></line>
+    <% } %>
+    <%
+      if(cashup.report.get('totalPrepayments') && cashup.report.get('totalPrepayments') !== 0) {
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_GeneralInfoTotalPrepayments')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('totalPrepayments')) %></text>
+    </line>
+    <line></line>
+    <% } %>
+    <%
+    _.each(cashup.report.get('startings'), function(starting){
+    if(starting.get('amount') !== starting.get('origAmount') && starting.get('countInCashup')){
+    %>
+    <line>
+      <text align ="left" length="10"><%=OB.UTIL.encodeXMLComponent(starting.get('description')) %></text>
+      <text align ="right" length="17"><%= '('+OB.I18N.formatCurrency(starting.get('amount'))+' '+starting.get('isocode')+')' %></text>
+      <text align ="right" length="12"><%= OB.I18N.formatCurrency(OB.DEC.mul(starting.get('amount'), starting.get('rate'))) %></text>
+    </line>
+    <%
+    }else if(starting.get('countInCashup')){
+    %>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(starting.get('description')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(OB.DEC.mul(starting.get('amount'), starting.get('rate'))) %></text>
+    </line>
+    <%
+    }
+    });
+    %>
+     <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalStarting')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('totalStartings')) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    _.each(cashup.report.get('drops'), function(drop){
+    let descriptionArray;  
+    let len;
+    if(drop.get('amount') !== drop.get('origAmount') && drop.get('countInCashup')){
+      descriptionArray = drop.get('description').match(/.{0,10}\b/g).filter(text => text.length > 0);
+      len = 10;
+    %>
+    <line>
+      <text align ="left" length="10"><%=OB.UTIL.encodeXMLComponent(descriptionArray[0].trim()) %></text>
+      <text align ="right" length="17"><%= '('+OB.I18N.formatCurrency(drop.get('amount'))+' '+drop.get('isocode')+')' %></text>
+      <text align ="right" length="12"><%= OB.I18N.formatCurrency(drop.get('origAmount')) %></text>
+    </line>
+    <%
+    }else if(drop.get('countInCashup')){
+      descriptionArray = drop.get('description').match(/.{0,25}\b/g).filter(text => text.length > 0);
+      len = 25;
+    %>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(descriptionArray[0].trim()) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(drop.get('amount')) %></text>
+    </line>
+    <%
+    }
+    if(descriptionArray.length > 1) {
+        for(let j = 1; j < descriptionArray.length; j++){
+    %>
+      <line>
+        <text align ="left" length=<%= "'" + len + "'"%>><%= OB.UTIL.encodeXMLComponent(descriptionArray[j].trim())%></text>
+      </line>
+    <%
+        } 
+      } 
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalWithdrawals')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('totalDrops')) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    _.each(cashup.report.get('deposits'), function(deposit){
+    let descriptionArray;  
+    let len;
+    if(deposit.get('amount') !== deposit.get('origAmount') && deposit.get('countInCashup')){
+      descriptionArray = deposit.get('description').match(/.{0,10}\b/g).filter(text => text.length > 0);
+      len = 10;
+    %>
+    <line>
+      <text align ="left" length="10"><%=OB.UTIL.encodeXMLComponent(descriptionArray[0].trim()) %></text>
+      <text align ="right" length="17"><%= '('+OB.I18N.formatCurrency(deposit.get('amount'))+' '+deposit.get('isocode')+')' %></text>
+      <text align ="right" length="12"><%= OB.I18N.formatCurrency(deposit.get('origAmount')) %></text>
+    </line>
+    <%
+    }else if(deposit.get('countInCashup')){
+      descriptionArray = deposit.get('description').match(/.{0,25}\b/g).filter(text => text.length > 0);
+      len = 25;
+     %>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(descriptionArray[0].trim()) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(deposit.get('amount')) %></text>
+    </line>
+    <%
+    }
+    if(descriptionArray.length > 1) {
+        for(let j = 1; j < descriptionArray.length; j++){
+    %>
+      <line>
+        <text align ="left" length=<%= "'" + len + "'"%>><%= OB.UTIL.encodeXMLComponent(descriptionArray[j].trim())%></text>
+      </line>
+    <%
+        }
+    }
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalDeposits')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.report.get('totalDeposits')) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    _.each(cashup.summary.expectedSummary, function(payment){
+    if(payment.get('second') && payment.get('second')!==payment.get('value')){
+    %>
+    <line>
+      <text align ="left" length="18"><%=OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="11"><%= '('+OB.I18N.formatCurrency(payment.get('second'))+' '+payment.get('isocode')+')' %></text>
+      <text align ="right" length="10"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }else{
+     %>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalExpected')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.summary.totalExpected) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    if (OB.UTIL.isNullOrUndefined(cashup.summary.isPartialCashup)) {
+    _.each(cashup.summary.countedSummary, function(payment){
+    if(payment.get('second') && payment.get('second')!==payment.get('value')){
+    %>
+    <line>
+      <text align ="left" length="18"><%=OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="11"><%= '('+OB.I18N.formatCurrency(payment.get('second'))+' '+payment.get('isocode')+')' %></text>
+      <text align ="right" length="10"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }else{
+     %>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalCounted')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.summary.totalCounted) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    _.each(cashup.summary.differenceSummary, function(payment){
+    if(payment.get('second') && payment.get('second')!==payment.get('value')){
+    %>
+    <line>
+      <text align ="left" length="18"><%=OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="11"><%= '('+OB.I18N.formatCurrency(payment.get('second'))+' '+payment.get('isocode')+')' %></text>
+      <text align ="right" length="10"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }else{
+     %>
+    <line>
+      <text align ="left" length="25"><%=OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%=OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalDifference')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.summary.totalDifference) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    _.each(cashup.summary.qtyToKeepSummary, function(payment) {
+    if (payment.get('second') && payment.get('second') !== payment.get('value')) {
+    %>
+    <line>
+      <text align ="left" length="18"><%= OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="11"><%= '(' + OB.I18N.formatCurrency(payment.get('second')) + ' ' + payment.get('isocode') + ')' %></text>
+      <text align ="right" length="10"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }else{
+     %>
+    <line>
+      <text align ="left" length="25"><%= OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalQtyToKeep')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.summary.totalQtyToKeep) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    _.each(cashup.summary.qtyToDepoSummary, function(payment) {
+    if (payment.get('second') && payment.get('second') !== payment.get('value')) {
+    %>
+    <line>
+      <text align ="left" length="18"><%= OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="11"><%= '(' + OB.I18N.formatCurrency(payment.get('second')) + ' ' + payment.get('isocode') + ')' %></text>
+      <text align ="right" length="10"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }else{
+     %>
+    <line>
+      <text align ="left" length="25"><%= OB.UTIL.encodeXMLComponent(payment.get('name')) %></text>
+      <text align ="right" length="14"><%= OB.I18N.formatCurrency(payment.get('value')) %></text>
+    </line>
+    <%
+    }
+    });
+    %>
+    <line>
+      <text align ="left" length="25" bold="true"><%= OB.UTIL.encodeXMLComponent(OB.I18N.getLabel('OBPOS_LblTotalQtyToDepo')) %></text>
+      <text align ="right" length="14" bold="true"><%= OB.I18N.formatCurrency(cashup.summary.totalQtyToDepo) %></text>
+    </line>
+    <line>
+    </line>
+    <%
+    }
+    %>
+  </ticket>
+</output>

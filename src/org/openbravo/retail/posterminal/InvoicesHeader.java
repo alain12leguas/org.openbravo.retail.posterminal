@@ -1,0 +1,64 @@
+/*
+ ************************************************************************************
+ * Copyright (C) 2018-2020 Openbravo S.L.U.
+ * Licensed under the Openbravo Commercial License version 1.0
+ * You may obtain a copy of the License at http://www.openbravo.com/legal/obcl.html
+ * or in the legal folder of this module distribution.
+ ************************************************************************************
+ */
+package org.openbravo.retail.posterminal;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.enterprise.inject.Any;
+import javax.enterprise.inject.Instance;
+import javax.inject.Inject;
+
+import org.codehaus.jettison.json.JSONException;
+import org.codehaus.jettison.json.JSONObject;
+import org.openbravo.client.kernel.ComponentProvider.Qualifier;
+import org.openbravo.mobile.core.model.HQLPropertyList;
+import org.openbravo.mobile.core.model.ModelExtension;
+import org.openbravo.mobile.core.model.ModelExtensionUtils;
+
+public class InvoicesHeader extends ProcessHQLQuery {
+  public static final String invoicesHeaderPropertyExtension = "InvoiceHeaderExtension";
+
+  @Inject
+  @Any
+  @Qualifier(invoicesHeaderPropertyExtension)
+  private Instance<ModelExtension> extensions;
+
+  @Override
+  protected boolean isAdminMode() {
+    return true;
+  }
+
+  @Override
+  protected Map<String, Object> getParameterValues(JSONObject jsonsent) throws JSONException {
+    JSONObject filters = jsonsent.getJSONObject("filters");
+    Map<String, Object> paramValues = new HashMap<>();
+    paramValues.put("client", filters.getString("client"));
+    paramValues.put("orderId", filters.getString("orderId"));
+    return paramValues;
+  }
+
+  @Override
+  protected List<String> getQuery(JSONObject jsonsent) throws JSONException {
+    HQLPropertyList hqlProperties = ModelExtensionUtils.getPropertyExtensions(extensions);
+    String hqlInvoices = "select " + hqlProperties.getHqlSelect()
+        + " from InvoiceLine il join il.salesOrderLine ol join ol.salesOrder ord  join il.invoice i  "
+        + " where ord.client.id=:client and ord.id =:orderId and i.salesOrder.id = :orderId"
+        + " group by i.id, i.documentNo, i.invoiceDate, i.businessPartner.name, i.grandTotalAmount "
+        + " order by i.documentNo asc";
+    return Arrays.asList(hqlInvoices);
+  }
+
+  @Override
+  protected String getProperty() {
+    return "OBPOS_print.receipt";
+  }
+}
