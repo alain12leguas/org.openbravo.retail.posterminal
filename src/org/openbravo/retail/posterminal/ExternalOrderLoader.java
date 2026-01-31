@@ -671,7 +671,7 @@ public class ExternalOrderLoader extends OrderLoader {
       orderJson.put("isLayaway", true);
     } else if (ALL.equals(step)) {
       copyPropertyValue(orderJson, "grossAmount", "payment");
-      orderJson.put("generateExternalInvoice", true);
+      orderJson.put("generateExternalInvoice", orderJson.optBoolean("ocreIssueInvoice", false));
       orderJson.put("generateShipment", true);
       orderJson.put("deliver", true);
       // do nothing
