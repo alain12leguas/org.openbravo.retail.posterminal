@@ -61,8 +61,6 @@ import org.openbravo.retail.posterminal.OBPOSAppCashup;
 import org.openbravo.retail.posterminal.POSUtils;
 import org.openbravo.service.db.CallStoredProcedure;
 
-import com.openbravo.norauto.retail.creditsales.NORCRED_CreditMovement;
-
 public class InvoiceUtils {
 
   HashMap<String, DocumentType> paymentDocTypes = new HashMap<>();
@@ -694,13 +692,13 @@ public class InvoiceUtils {
       return;
     }
 
-    NORCRED_CreditMovement creditMovement = OBProvider.getInstance()
-        .get(NORCRED_CreditMovement.class);
-    creditMovement.setCashUp(cashup);
-    creditMovement.setSalesOrder(order);
-    creditMovement.setBusinessPartner(businessPartner);
-    creditMovement.setQuantity(amount);
-    OBDal.getInstance().save(creditMovement);
+    // NORCRED_CreditMovement creditMovement = OBProvider.getInstance()
+    // .get(NORCRED_CreditMovement.class);
+    // creditMovement.setCashUp(cashup);
+    // creditMovement.setSalesOrder(order);
+    // creditMovement.setBusinessPartner(businessPartner);
+    // creditMovement.setQuantity(amount);
+    // OBDal.getInstance().save(creditMovement);
 
   }
 
